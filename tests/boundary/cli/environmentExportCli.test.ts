@@ -179,7 +179,7 @@ cliTest(
       `FROM node:${pinnedNodeVersion}-bookworm-slim`,
     );
     expect(dockerfile).toContain(
-      'CMD ["rea","environment-serve","/env/manifest.json","--evidence","/env/evidence.json"]',
+      'CMD ["rea4re","environment-serve","/env/manifest.json","--evidence","/env/evidence.json"]',
     );
     const verifier = await readFile(
       join(directory, "artifacts/check_grafana-example/verify.py"),
@@ -342,7 +342,7 @@ cliTest.skipIf(process.platform === "win32")(
     expect(
       Buffer.compare(
         await readFile(
-          join(physical, "bundle/envs/grafana-example/rea-agents.tgz"),
+          join(physical, "bundle/envs/grafana-example/rea4re.tgz"),
         ),
         bytes,
       ),

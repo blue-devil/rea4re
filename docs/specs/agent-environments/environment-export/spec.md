@@ -43,7 +43,7 @@ previous increment.
   `MCP_ALLOWED_HOSTS=127.0.0.1,localhost,<name>`, installs Debian's `python3` for the
   framework's readiness probe, installs
   `rea-agents@<PRODUCT_IDENTITY.packageVersion>` from the registry or, with
-  `--package-tarball`, copies the tarball as `rea-agents.tgz`, installs it
+  `--package-tarball`, copies the tarball as `rea4re.tgz`, installs it
   from `/tmp/` and removes it in the same layer, copies the pair to `/env/`,
   switches to the image's `node` user
   and runs `rea environment-serve /env/manifest.json --evidence
