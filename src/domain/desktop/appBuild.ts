@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 
 import { absoluteLocalPathStringSchema } from "../localPath.js";
+import { PRODUCT_IDENTITY } from "../../identity.js";
 import {
   appModuleFile,
   aptSources,
@@ -235,8 +236,8 @@ ln -sf /opt/rea/node-v${BUILD_NODE_VERSION}-linux-*/bin/node /usr/local/bin/node
 # The archive's top folder is caller-chosen and may contain spaces. The launcher
 # runs a fixed path so the shell does not split that folder before Node opens it.
 ln -sfn "$1" /opt/rea/rea.mjs
-printf '#!/bin/sh\\nexec /usr/local/bin/node /opt/rea/rea.mjs "$@"\\n' > /usr/local/bin/rea
-chmod 755 /usr/local/bin/rea
+printf '#!/bin/sh\\nexec /usr/local/bin/node /opt/rea/rea.mjs "$@"\\n' > /usr/local/bin/${PRODUCT_IDENTITY.cliBinary}
+chmod 755 /usr/local/bin/${PRODUCT_IDENTITY.cliBinary}
 rm -f node-*.tar.xz ${REA_PAYLOAD}
 `;
 
