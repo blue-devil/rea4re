@@ -204,11 +204,20 @@ describe("setup workflow", () => {
   });
 });
 
+// An ineligible host is refused before any install; failures need an eligible one.
+const supportedUbuntu = {
+  id: "ubuntu",
+  versionId: "24.04",
+  packageFamily: "deb",
+  hopperSetupSupported: true,
+} as const;
+
 describe("optional Hopper installation failures", () => {
   it("reports a failed Hopper installation and still configures the selected clients", async () => {
     // Hopper is optional; a package conflict must not cost the approved client
     // registrations and skill (#5113).
-    const host = new FakeSetupHost();
+    const host = new FakeSetupHost("linux");
+    host.distribution = supportedUbuntu;
     host.hopperInstallSucceeds = false;
     host.clients = [
       {
@@ -235,7 +244,8 @@ describe("optional Hopper installation failures", () => {
   });
 
   it("keeps the Hopper failure when a client write also fails", async () => {
-    const host = new FakeSetupHost();
+    const host = new FakeSetupHost("linux");
+    host.distribution = supportedUbuntu;
     host.hopperInstallSucceeds = false;
     host.clients = [
       {
@@ -260,7 +270,8 @@ describe("optional Hopper installation failures", () => {
   });
 
   it("keeps the Hopper repair steps when the skill install also fails", async () => {
-    const host = new FakeSetupHost();
+    const host = new FakeSetupHost("linux");
+    host.distribution = supportedUbuntu;
     host.hopperInstallSucceeds = false;
     host.skill = "failed";
     host.clients = [
@@ -287,11 +298,12 @@ describe("optional Hopper installation failures", () => {
   it("returns the failed Hopper request facts beside its code, including after a later failure", async () => {
     const download = {
       request: "package",
-      url: "https://www.hopperapp.com:443/downloader/public/Hopper-demo.dmg",
+      url: "https://www.hopperapp.com:443/downloader/public/Hopper-6.6.1-Linux-demo.deb",
       kind: "http_status",
       httpStatus: 503,
     } as const;
-    const ready = new FakeSetupHost();
+    const ready = new FakeSetupHost("linux");
+    ready.distribution = supportedUbuntu;
     ready.hopperInstallSucceeds = false;
     ready.hopperInstallFailure = {
       status: "failed",
@@ -306,7 +318,8 @@ describe("optional Hopper installation failures", () => {
       download,
     });
 
-    const skillFailure = new FakeSetupHost();
+    const skillFailure = new FakeSetupHost("linux");
+    skillFailure.distribution = supportedUbuntu;
     skillFailure.hopperInstallSucceeds = false;
     skillFailure.hopperInstallFailure = ready.hopperInstallFailure;
     skillFailure.skill = "failed";
@@ -330,7 +343,8 @@ describe("optional Hopper installation failures", () => {
   });
 
   it("omits request facts when the Hopper failure observed none", async () => {
-    const host = new FakeSetupHost();
+    const host = new FakeSetupHost("linux");
+    host.distribution = supportedUbuntu;
     host.hopperInstallSucceeds = false;
     expect(await runSetup(options(true, true), host)).not.toHaveProperty(
       "download",
@@ -844,8 +858,8 @@ describe("setup tool family scope", () => {
   });
 
   it("still offers Hopper on an unconfigured machine when a scope is set", async () => {
-    const host = new FakeSetupHost("darwin");
-    host.version = "14.5";
+    const host = new FakeSetupHost("linux");
+    host.distribution = supportedUbuntu;
     host.skill = "unchanged";
     host.clients = [
       {
