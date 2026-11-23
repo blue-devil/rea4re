@@ -22,10 +22,14 @@ import { SafeOutputTree } from "../../artifacts/SafeOutputTree.js";
 import { ArtifactReaderFailure } from "../../artifacts/ArtifactReader.js";
 import { OwnedFileHandle } from "../../filesystem/OwnedFileHandle.js";
 import { AnalysisOutputError } from "../../domain/analysisErrorCore.js";
+import { BUNDLE_TARBALL_NAME } from "./environmentBundle.js";
 import {
   exportEnvironmentBundle,
   readEnvironmentExportInputs,
 } from "./environmentExport.js";
+
+/** The package tarball copy, named after this build's package. */
+const TARBALL_COPY = `envs/grafana-example/${BUNDLE_TARBALL_NAME}`;
 
 it.each(["replaced", "missing"] as const)(
   "retains the admitted tarball descriptor when its pathname is %s during output",
@@ -85,9 +89,7 @@ it.each(["replaced", "missing"] as const)(
       }
       expect(
         Buffer.compare(
-          await readFile(
-            join(directory, "envs/grafana-example/rea-agents.tgz"),
-          ),
+          await readFile(join(directory, TARBALL_COPY)),
           originalBytes,
         ),
       ).toBe(0);
@@ -142,12 +144,9 @@ it.skipIf(process.platform === "win32")(
       expect(result.error.cause).toMatchObject({
         cause: { cause: { code: "EACCES" } },
       });
-      expect(
-        await readFile(
-          join(directory, "envs/grafana-example/rea-agents.tgz"),
-          "utf8",
-        ),
-      ).toBe("package bytes");
+      expect(await readFile(join(directory, TARBALL_COPY), "utf8")).toBe(
+        "package bytes",
+      );
     } finally {
       spy.mockRestore();
       await chmod(parent, 0o700);
@@ -175,7 +174,7 @@ it("keeps tarball ownership when the admitted inode grows during output", async 
       ...args: Parameters<SafeOutputTree["write"]>
     ) {
       const [relative] = args;
-      if (!grown && relative === "envs/grafana-example/rea-agents.tgz") {
+      if (!grown && relative === TARBALL_COPY) {
         grown = true;
         await appendFile(tarball, Buffer.alloc(1024 * 1024, 0x42));
       }
@@ -194,8 +193,7 @@ it("keeps tarball ownership when the admitted inode grows during output", async 
       error: {
         _tag: "AnalysisOutputError",
         operation: "environment-export",
-        reason:
-          "Extracted content exceeds the inventoried size: envs/grafana-example/rea-agents.tgz",
+        reason: `Extracted content exceeds the inventoried size: ${TARBALL_COPY}`,
       },
     });
     if (result.ok)
