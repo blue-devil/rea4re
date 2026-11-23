@@ -10,7 +10,7 @@ import {
 } from "../config/mcpHttpEndpoint.js";
 
 /**
- * Canonical `rea mcp --http` options. The help renderer lists exactly this
+ * Canonical `rea4re mcp --http` options. The help renderer lists exactly this
  * schema and the parser accepts exactly these flags plus the `-h` alias.
  */
 const MCP_HTTP_OPTIONS = z.object({
@@ -35,7 +35,7 @@ const MCP_HTTP_OPTIONS = z.object({
 });
 
 const MCP_HTTP_ALIAS = { help: "h" } as const;
-const MCP_HTTP_COMMAND = "rea mcp --http";
+const MCP_HTTP_COMMAND = "rea4re mcp --http";
 const MCP_HTTP_DESCRIPTION =
   "Serve the MCP server over streamable HTTP for one local client";
 const HELP_FLAGS: ReadonlySet<string> = new Set(["--help", "-h"]);
@@ -55,7 +55,7 @@ export const renderMcpHttpHelp = (): string =>
     hint: "This entry accepts only the options above. The bound URL is logged as one JSON line on stderr.",
   });
 
-/** Parsed `rea mcp --http` arguments; omitted values defer to the environment. */
+/** Parsed `rea4re mcp --http` arguments; omitted values defer to the environment. */
 export type McpHttpArguments =
   | {
       readonly ok: true;

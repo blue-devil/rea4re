@@ -562,7 +562,8 @@ describe("doctor", () => {
     ).toEqual({
       node: `Install ${SUPPORTED_NODE_VERSION_PROSE}.`,
       host: "REA supports macOS 12+, Linux distributions with a recognized apt, dnf, or pacman package family, and the experimental Windows x64 Ghidra P0 boundary. Windows 11 ARM64 hosts run REA under an x64 Node.js process (x64 emulation); automated Hopper setup on Linux additionally requires an x86_64 host running Ubuntu 24.04+, Fedora 41+, Nobara 44+, Arch Linux, CachyOS, or Omarchy.",
-      hopper: "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH.",
+      hopper:
+        "Run rea4re setup to install Hopper, or set HOPPER_LAUNCHER_PATH.",
       target: "Supply a readable local app or program path.",
     });
   });
@@ -714,10 +715,10 @@ describe("doctor installation identity", () => {
     );
     expect(result.identity?.skill).toMatchObject({ state: "stale" });
     expect(result.identity?.skill.remediation).toContain(
-      "rea setup --skill-client claude_code --skill",
+      "rea4re setup --skill-client claude_code --skill",
     );
     expect(result.identity?.skill.remediation).toContain(
-      "rea setup --skill-client shared --skill",
+      "rea4re setup --skill-client shared --skill",
     );
     expect(result.identity?.skill.remediation).toContain(
       "/home/.claude/skills/rea",
@@ -748,7 +749,7 @@ describe("doctor installation identity", () => {
       skill: {
         installed_version: "10",
         state: "stale",
-        remediation: expect.stringMatching(/rea setup.*update.*skill/i),
+        remediation: expect.stringMatching(/rea4re setup.*update.*skill/i),
       },
     });
   });
@@ -761,7 +762,7 @@ describe("doctor installation identity", () => {
     expect(result.healthy).toBe(false);
     expect(result.identity?.skill).toMatchObject({
       state: "missing",
-      remediation: expect.stringMatching(/rea setup.*update.*skill/i),
+      remediation: expect.stringMatching(/rea4re setup.*update.*skill/i),
     });
     expect(result.checks).toContainEqual({
       name: "skill:identity",
@@ -814,7 +815,7 @@ describe("doctor installation identity", () => {
               command: ["/old/rea", "mcp"],
               state: "stale",
               remediation:
-                "Run rea setup to refresh this registration, then restart the client.",
+                "Run rea4re setup to refresh this registration, then restart the client.",
             },
           ]),
       }),
@@ -887,7 +888,7 @@ describe("doctor scoped readiness", () => {
         command_identity: "unknown",
         command: ["/old/rea", "mcp"],
         state: "unknown",
-        remediation: "Run rea setup to refresh this registration.",
+        remediation: "Run rea4re setup to refresh this registration.",
       },
     ];
     const scoped = await runDoctor(

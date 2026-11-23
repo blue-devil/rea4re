@@ -694,7 +694,7 @@ const finalSetupRemediation = (
   if (healthy) return undefined;
   return offerHopperInstall
     ? "Hopper is optional for non-Hopper providers. Rerun with --yes --install-hopper for deep native analysis."
-    : "Run rea doctor and apply each reported remediation.";
+    : "Run rea4re doctor and apply each reported remediation.";
 };
 
 const isSetupDecisionCancelled = (

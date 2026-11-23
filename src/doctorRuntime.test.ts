@@ -209,8 +209,8 @@ test.each(["unavailable", "unknown"] as const)(
       });
       expect(check?.remediation).toContain(
         state === "unavailable"
-          ? "rea setup --install-hopper"
-          : "Retry rea doctor",
+          ? "rea4re setup --install-hopper"
+          : "Retry rea4re doctor",
       );
     } finally {
       python.mockRestore();

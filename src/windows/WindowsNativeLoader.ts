@@ -92,7 +92,7 @@ const missingWindowsNativeFileReason = (file: string): string =>
 
 /** Recovery when Windows refuses to load the verified artifact, for example by code-integrity policy. */
 export const WINDOWS_NATIVE_LOAD_REFUSED_REMEDIATION =
-  "The file matched the package manifest, so restoring or reinstalling it will not help. If Windows reports that an Application Control policy blocked the file, Smart App Control or an App Control for Business policy refused it. Windows native controls, which Ghidra and JADX need on Windows, stay unavailable; rea setup can still register clients. Run REA on a host whose policy allows this file, or ask the REA maintainers about a signed build.";
+  "The file matched the package manifest, so restoring or reinstalling it will not help. If Windows reports that an Application Control policy blocked the file, Smart App Control or an App Control for Business policy refused it. Windows native controls, which Ghidra and JADX need on Windows, stay unavailable; rea4re setup can still register clients. Run REA on a host whose policy allows this file, or ask the REA maintainers about a signed build.";
 
 export type WindowsNativeFailureStage = Exclude<
   WindowsNativeLoadResult,
@@ -111,7 +111,7 @@ export const windowsNativeFailureRemediation = (
         ? `Use the matching Windows x64 REA package, or restore native/windows/build/manifest.json and native/windows/build/rea-windows-x64.node from the same-version ${PRODUCT_IDENTITY.packageName} tarball or build them with native/windows/README.md. The loader checks version, ABI, architecture, and digest before granting authority; no download or install is performed automatically.`
         : failureStage === "inspection"
           ? "Install the matching Windows x64 REA package; its native inspection must prove every required security control."
-          : "Inspect the preserved native self-test error. Check that the process has a writable local NTFS/ReFS temporary directory and that its filesystem, DACL, Job Object, and cleanup operations are permitted. Resolve the reported constraint, then rerun rea doctor; reinstalling Ghidra or Java cannot fix this self-test.";
+          : "Inspect the preserved native self-test error. Check that the process has a writable local NTFS/ReFS temporary directory and that its filesystem, DACL, Job Object, and cleanup operations are permitted. Resolve the reported constraint, then rerun rea4re doctor; reinstalling Ghidra or Java cannot fix this self-test.";
 
 /** Refusal when the Windows native authority cannot be loaded or self-tested before launch. */
 export class WindowsNativeAuthorityUnavailableError extends RuntimeControlUnavailableError {

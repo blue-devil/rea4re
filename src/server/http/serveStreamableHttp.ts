@@ -41,7 +41,7 @@ import {
 import { RequestTrackingMcpServer } from "../RequestTrackingMcpServer.js";
 import { AnalysisResourceConstraintError } from "../../domain/analysisErrorCore.js";
 
-/** MCP endpoint path shared by `rea mcp --http` and agent environment servers. */
+/** MCP endpoint path shared by `rea4re mcp --http` and agent environment servers. */
 export const MCP_HTTP_PATH = "/mcp";
 
 /** One plain HTTP route served beside the MCP endpoint as web Request to Response. */

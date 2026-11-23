@@ -41,7 +41,7 @@ import { MCP_DOCTOR_ALIAS, MCP_DOCTOR_OPTIONS } from "./mcpDoctorOptions.js";
 const OUTPUT_FORMATS = CLI_DOCUMENT_OUTPUT_FORMATS;
 type OutputFormat = (typeof OUTPUT_FORMATS)[number];
 
-const MCP_DOCTOR_COMMAND = "rea mcp doctor";
+const MCP_DOCTOR_COMMAND = "rea4re mcp doctor";
 const MCP_DOCTOR_DESCRIPTION = "Validate MCP adapter startup and tool listing";
 const MCP_DOCTOR_SCOPE =
   "Checks this REA adapter using the current runtime; does not verify a client's registered command or launch environment.";
@@ -349,7 +349,7 @@ const inspectProductionMcpSession = async (
 };
 
 /**
- * Dispatcher entry for `rea mcp doctor`, kept separate from Incur MCP setup.
+ * Dispatcher entry for `rea4re mcp doctor`, kept separate from Incur MCP setup.
  * @public
  */
 export const runProductionMcpDoctorCli = async (
@@ -465,7 +465,7 @@ const parseIdentityToolResult = (
 };
 
 /**
- * Parsed `rea mcp doctor` arguments, including a help request. The `help`
+ * Parsed `rea4re mcp doctor` arguments, including a help request. The `help`
  * variant is the only success-independent early return; every other accepted
  * flag is an output selector declared in `MCP_DOCTOR_OPTIONS`.
  */

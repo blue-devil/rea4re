@@ -91,13 +91,13 @@ const packageManagerRemediation = (
   failure: LinuxPackageInstallFailure | undefined,
 ): string => {
   if (failure === undefined)
-    return "Allow the system package-manager operation or install the planned Hopper package and Linux runtime dependencies, then rerun rea setup.";
+    return "Allow the system package-manager operation or install the planned Hopper package and Linux runtime dependencies, then rerun rea4re setup.";
   const status =
     failure.exitCode === null ? "no exit status" : `exit ${failure.exitCode}`;
   const excerpt = packageOutputExcerpt(failure);
   const observed =
     excerpt === "" ? "no output was captured." : `its output: ${excerpt}`;
-  return `The system package-manager command failed (${failure.command}; ${status}); ${observed} Resolve the reported problem, grant the authorization the command needs, or install the planned Hopper package and Linux runtime dependencies manually, then rerun rea setup.`;
+  return `The system package-manager command failed (${failure.command}; ${status}); ${observed} Resolve the reported problem, grant the authorization the command needs, or install the planned Hopper package and Linux runtime dependencies manually, then rerun rea4re setup.`;
 };
 
 /**
@@ -131,7 +131,7 @@ const stageFailure = (
       return {
         status: "failed",
         code: "unsupported_host",
-        remediation: "Use a supported host, then rerun rea setup.",
+        remediation: "Use a supported host, then rerun rea4re setup.",
       };
     case "integrity":
       return {
@@ -151,28 +151,28 @@ const stageFailure = (
         status: "failed",
         code: "launcher_missing",
         remediation:
-          "The package operation completed but Hopper is not runnable. Run rea doctor and repair the reported launcher issue.",
+          "The package operation completed but Hopper is not runnable. Run rea4re doctor and repair the reported launcher issue.",
       };
     case "runtime_dependencies":
       return {
         status: "failed",
         code: "runtime_dependency_unavailable",
         remediation:
-          "Hopper's required runtime could not be verified. Inspect rea doctor --provider hopper; on a supported system use rea setup --install-hopper to repair its dependencies.",
+          "Hopper's required runtime could not be verified. Inspect rea4re doctor --provider hopper; on a supported system use rea4re setup --install-hopper to repair its dependencies.",
       };
     case "unsupported_hopper_build":
       return {
         status: "failed",
         code: "unsupported_hopper_build",
         remediation:
-          "The installed Hopper launcher does not match the authenticated vendor package. Check HOPPER_LAUNCHER_PATH and reinstall the official Hopper demo through rea setup.",
+          "The installed Hopper launcher does not match the authenticated vendor package. Check HOPPER_LAUNCHER_PATH and reinstall the official Hopper demo through rea4re setup.",
       };
     case "cancelled":
       return {
         status: "failed",
         code: "setup_cancelled",
         remediation:
-          "Setup was cancelled. Run rea doctor to inspect the current state before retrying.",
+          "Setup was cancelled. Run rea4re doctor to inspect the current state before retrying.",
       };
     case "archive_write":
       return {

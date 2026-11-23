@@ -14,7 +14,7 @@ export { BUILD_COMPUTER_SETTINGS };
 /** One of the build computer's settings. */
 export type BuildComputerSetting = (typeof BUILD_COMPUTER_SETTINGS)[number];
 
-/** The REA-owned folder `rea setup --desktop-build` packs runtime archives into. */
+/** The REA-owned folder `rea4re setup --desktop-build` packs runtime archives into. */
 export const buildComputerArchiveDirectory = (
   environment: Readonly<NodeJS.ProcessEnv>,
   platform: NodeJS.Platform = process.platform,

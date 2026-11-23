@@ -154,7 +154,7 @@ const processIo: EntrypointIo = {
   },
 };
 
-/** Run `rea mcp --http`: parse its flags, resolve MCP_HOST/MCP_PORT, then serve over HTTP. */
+/** Run `rea4re mcp --http`: parse its flags, resolve MCP_HOST/MCP_PORT, then serve over HTTP. */
 export const runMcpHttpEntrypoint = async (
   arguments_: readonly string[],
   io: EntrypointIo = processIo,

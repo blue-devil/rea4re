@@ -228,7 +228,7 @@ const serveRegistrationDiscovery = async (
 ): Promise<boolean> => {
   if (flags.has("--help") || flags.has("-h")) {
     presentation.write(
-      `${Help.formatCommand("rea mcp add", {
+      `${Help.formatCommand("rea4re mcp add", {
         description:
           "Register exact stdio launcher arguments in selected client settings, with backups and verified publication.",
         options: mcpRegistrationOptionsSchema,

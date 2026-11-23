@@ -148,7 +148,7 @@ describe("desktop setup cancellation", () => {
   );
 });
 
-describe("rea setup --desktop-build", () => {
+describe("rea4re setup --desktop-build", () => {
   it("plans packing and the build settings without applying them", async () => {
     const { host, calls } = desktopHost();
 

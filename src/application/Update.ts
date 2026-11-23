@@ -122,7 +122,7 @@ const versionCheckRemediation = (
   release: Result<string, ReleaseLookupFailure>,
 ): string => {
   if (release.ok) {
-    return "REA received invalid version metadata. Check the installed version and npm registry, then rerun rea update.";
+    return "REA received invalid version metadata. Check the installed version and npm registry, then rerun rea4re update.";
   }
   const failure = release.error;
   const kind = failure.kind;
@@ -131,11 +131,11 @@ const versionCheckRemediation = (
     case "unsupported-package-manager":
       return failure.detail;
     case "package-manager-unavailable":
-      return `REA's local ${failure.manager} command failed: ${detail} Make ${failure.manager} available on PATH or repair its launcher, then rerun rea update.`;
+      return `REA's local ${failure.manager} command failed: ${detail} Make ${failure.manager} available on PATH or repair its launcher, then rerun rea4re update.`;
     case "unavailable":
-      return `REA could not resolve the latest release: ${detail} Check the package-manager diagnostic and registry access, then rerun rea update.`;
+      return `REA could not resolve the latest release: ${detail} Check the package-manager diagnostic and registry access, then rerun rea4re update.`;
     case "invalid-metadata":
-      return `REA could not resolve the latest release: ${detail} Check the npm release metadata, then rerun rea update.`;
+      return `REA could not resolve the latest release: ${detail} Check the npm release metadata, then rerun rea4re update.`;
     default: {
       const exhaustive: never = kind;
       throw new TypeError(
@@ -222,7 +222,7 @@ const runUpdateWorkflow = async (
       currentVersion,
       latestVersion: targetVersion,
       reason: "install",
-      remediation: `REA could not install ${targetVersion} in ${installation.manager === "npm" ? installation.prefix : installation.globalDirectory}: ${installed.error}. Repair this ${installation.manager} installation, then rerun rea update.`,
+      remediation: `REA could not install ${targetVersion} in ${installation.manager === "npm" ? installation.prefix : installation.globalDirectory}: ${installed.error}. Repair this ${installation.manager} installation, then rerun rea4re update.`,
     };
   const verified = await host.installedVersion(installation);
   if (!verified.ok || verified.value !== targetVersion)

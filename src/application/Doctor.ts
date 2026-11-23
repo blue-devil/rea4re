@@ -429,7 +429,7 @@ const registrationEnvironmentChecks = (
             )
             .map(({ provider }) => provider),
         },
-        remediation: `Preview rea setup --client ${client} --skill=false --dry-run from this terminal, apply it to record these settings and restart the client, or read binary_session result.tool_availability in the client.`,
+        remediation: `Preview rea4re setup --client ${client} --skill=false --dry-run from this terminal, apply it to record these settings and restart the client, or read binary_session result.tool_availability in the client.`,
       },
     ];
   });
@@ -460,7 +460,8 @@ const doctorReportWithCleanup = (
     ...(typeof cleanup === "string"
       ? {}
       : { details: { cleanup_failure: projectAnalysisError(cleanup) } }),
-    remediation: "Resolve the reported cleanup failure, then rerun rea doctor.",
+    remediation:
+      "Resolve the reported cleanup failure, then rerun rea4re doctor.",
   };
   return {
     ...report,
@@ -518,7 +519,7 @@ const collectDoctorIdentity = async (
         // cannot see the saved selection here, and one sentence has to fit both
         // a complete registration and a scope that omits the session family.
         remediation:
-          "Call binary_session in the active client to inspect the running server identity; a registration whose saved scope omits the session family cannot report it, so include session through rea setup --tool-families and restart first.",
+          "Call binary_session in the active client to inspect the running server identity; a registration whose saved scope omits the session family cannot report it, so include session through rea4re setup --tool-families and restart first.",
       },
       installations: {
         paths: installationPaths,
@@ -581,12 +582,12 @@ const skillIdentityRemediation = (
       .map(({ path, detail, kind, client }) => {
         const repair =
           kind === "stale" || kind === "missing"
-            ? `Run rea setup --skill-client ${client ?? "shared"} --skill to repair this copy.`
+            ? `Run rea4re setup --skill-client ${client ?? "shared"} --skill to repair this copy.`
             : "Repair the selected path/profile before rerunning setup, or use --skill=false to configure clients without installing the skill.";
         return `${detail} (${path}). ${repair}`;
       })
       .join(" ");
-  return "Run rea setup to update the installed REA skill.";
+  return "Run rea4re setup to update the installed REA skill.";
 };
 
 const skillIdentityCheck = (
@@ -967,7 +968,7 @@ const uncomposedLinuxDemoRuntimeCheck = (): Promise<DoctorCheck> =>
     ok: false,
     classification: "config_drift",
     detail: "Linux Hopper private-display diagnostics were not composed",
-    remediation: "Run rea doctor through the production CLI adapter.",
+    remediation: "Run rea4re doctor through the production CLI adapter.",
   });
 
 const uniqueLines = (value: string): string[] => [
