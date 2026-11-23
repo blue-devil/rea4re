@@ -2,6 +2,24 @@
 
 The next release changes analysis-setting output (#9885). `update_analysis_settings`, `inspect_analysis_settings`, and limit errors no longer include `rea_restart_required`, `restart_required`, `restartRequired`, or `effect`. Read `update_mode` (`runtime`, `restart`, or `parameter`) and `pending_restart`. `runtime` means the setter can change the active value. `restart` means this process keeps the value it started with. `parameter` means this call supplied the value, so `update_analysis_settings` cannot change it; artifact reader limits, web-network capture budgets, and an explicit `analysis_timeout_ms`, `max_heap_mb`, or `command_timeout_ms` use it. There is no compatibility alias. Release Please should copy this migration into that release's breaking-changes section.
 
+## [6.9.0](https://github.com/blue-devil/rea4re/compare/v6.8.0...v6.9.0) (2026-11-23)
+
+### Highlights
+
+- Decompilation-first managed analysis: `decompile-managed-members` drives a bring-your-own ILSpy-MCP server, locks each decompiled method against REA's own member inventory, and returns reconstruction Evidence; configured through `REA_ILSPY_MCP_CONFIG` with a `rea4re doctor --provider ilspy-mcp` probe.
+- The IDA provider now adapts the official Hex-Rays IDA MCP server (`open_database`, `execute_python`, `list_databases`, `close_database`); the deprecated mrexodia profiles and the native IDA bridge are rejected.
+- The package and CLI are renamed: install `rea4re`, run `rea4re`; client registrations keep the `rea` server key and `rea.json`.
+- The rea4re comprehension paradigm: decompile or disassemble first, understand the workflow, collide it with observed behavior, then rebuild; managed .NET analysis is its first pillar.
+
+### Breaking Changes
+
+- Hopper support is removed. The `rea` and `rea-agents` binaries are replaced by `rea4re`.
+
+### Bug Fixes
+
+- Build on Node.js 26.13 and later (verifier source loading transforms through esbuild).
+- Doctor registration identity, update remediation, container launcher, and bundle tarball names follow the `rea4re` identity.
+
 ## [6.8.0](https://github.com/morluto/rea/compare/rea-agents-6.7.0...rea-agents-6.8.0) (2026-10-25)
 
 ### Highlights

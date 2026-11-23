@@ -897,7 +897,7 @@ it.each([
     };
     expect(projectAnalysisError(result.error)).toMatchObject(error);
     expect(projectAnalysisError(result.error).message).not.toContain(
-      "rea doctor",
+      "rea4re doctor",
     );
     expect(
       delivery.toCallToolResult(result, toolContract(operation))

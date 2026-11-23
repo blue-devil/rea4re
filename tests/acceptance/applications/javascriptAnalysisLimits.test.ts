@@ -64,7 +64,7 @@ cliTest(
       message: expect.stringContaining("analysis_timeout_ms"),
       remediation: {
         action: expect.stringContaining(
-          "rea analyze-javascript-application <input_path> --analysis-timeout-ms",
+          "rea4re analyze-javascript-application <input_path> --analysis-timeout-ms",
         ),
       },
       recovery: { kind: "inspect_timeout_state", timeout_ms: 1 },

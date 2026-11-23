@@ -82,7 +82,7 @@ describe("process CLI error projection", () => {
             "Process command could not complete: SECRET internal failure /private/path",
           remediation: {
             action: expect.stringMatching(
-              /do not repeat.*input files.*rea doctor/iu,
+              /do not repeat.*input files.*rea4re doctor/iu,
             ),
           },
           details: {

@@ -123,7 +123,7 @@ cliTest(
     expect(ambiguous.exitCode).toBe(1);
     expect(ambiguous.json).toMatchObject({
       code: "UPDATE_FAILED",
-      message: expect.stringContaining("rea update"),
+      message: expect.stringContaining("rea4re update"),
     });
     expect(await readFile(log, "utf8")).toBe(before);
     const help = await run(["--update", "--help"]);

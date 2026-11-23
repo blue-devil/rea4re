@@ -127,7 +127,7 @@ const report = await withVerifierCleanup(async () => {
     registration_arguments: registration.args,
     tool_count: connection.definitions.size,
     covered: [
-      "rea setup writes the default Cline registration without path overrides",
+      "rea4re setup writes the default Cline registration without path overrides",
       "Cline lists the REA server from that file",
       "the registered command completes owned MCP discovery and cleanup",
     ],

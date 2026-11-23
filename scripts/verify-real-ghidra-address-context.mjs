@@ -235,7 +235,7 @@ try {
   assert.ok(JSON.stringify(error).includes(`Ghidra image base: ${base}`));
   for (const command of [
     "rea search <path> . --kind procedures --mode regex",
-    "rea analyze <path>",
+    "rea4re analyze <path>",
     "rea inspect-native-load-image <path>",
   ])
     assert.ok(JSON.stringify(error).includes(command));

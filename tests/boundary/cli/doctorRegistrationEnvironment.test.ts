@@ -173,7 +173,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
             providers: ["ghidra"],
           },
           remediation: expect.stringContaining(
-            "rea setup --client claude_code --skill=false --dry-run",
+            "rea4re setup --client claude_code --skill=false --dry-run",
           ),
         }),
       );
