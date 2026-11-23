@@ -127,7 +127,7 @@ it("keeps a malformed provenance report distinct from the fixed report allowance
   if (!(refusal instanceof ProviderAdapterError))
     throw new Error("Expected a wrapped Wakaru report refusal");
   const projected = projectAnalysisError(refusal);
-  expect(projected.message).toMatch(/rea doctor/iu);
+  expect(projected.message).toMatch(/rea4re doctor/iu);
   expect(projected.message).toMatch(
     /unchanged request.*not expected to succeed/iu,
   );

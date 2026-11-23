@@ -115,7 +115,7 @@ const temporaryDirectoryCheck = (
         },
       };
 
-/** Inspect the process-configured BYO Ghidra installation for `rea doctor`. */
+/** Inspect the process-configured BYO Ghidra installation for `rea4re doctor`. */
 export const inspectSystemGhidraProvider = async (
   environment: Readonly<NodeJS.ProcessEnv>,
   resourceOwner: RetainedResourceScope,

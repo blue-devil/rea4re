@@ -170,7 +170,7 @@ describe("setup recovery and readiness guidance", () => {
       host,
     );
     expect(result.remediation).toBe(
-      "Run rea doctor and apply each reported remediation.",
+      "Run rea4re doctor and apply each reported remediation.",
     );
   });
 
@@ -705,7 +705,7 @@ describe("setup Hopper install eligibility", () => {
       expect(advised.status).toBe("needs_human");
       expect(advised.remediation).not.toContain("--install-hopper");
       expect(advised.remediation).toContain(
-        "Run rea doctor and apply each reported remediation.",
+        "Run rea4re doctor and apply each reported remediation.",
       );
       expect(advised.remediation).toContain("hosted computer");
       expect(await proposesHopper(host)).toBe(false);

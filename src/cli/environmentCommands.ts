@@ -47,7 +47,7 @@ const cliError = (error: AnalysisError): JsonValue => ({
   ...projectAnalysisError(error),
 });
 
-/** The listener announces its URL, and a build its stages, at info like `rea mcp --http`; an explicit REA_LOG_LEVEL still wins. */
+/** The listener announces its URL, and a build its stages, at info like `rea4re mcp --http`; an explicit REA_LOG_LEVEL still wins. */
 const infoLogger = (
   environment: Readonly<NodeJS.ProcessEnv>,
   logger: Logger,
@@ -686,7 +686,7 @@ export const registerEnvironmentCommands = (
         .describe(
           "Serve pure replay: derive no state, serve every manifest tool from its retained records and answer every /agentenv method as not found",
         ),
-      // Flags use the MCP_HOST and MCP_PORT owners shared with rea mcp --http.
+      // Flags use the MCP_HOST and MCP_PORT owners shared with rea4re mcp --http.
       host: mcpHttpHostSchema
         .optional()
         .describe("Listener address; default MCP_HOST, else 127.0.0.1"),

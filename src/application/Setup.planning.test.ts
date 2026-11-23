@@ -306,7 +306,7 @@ describe("setup workflow", () => {
         command_identity: "unknown",
         command: [process.execPath, "./rea.mjs", "mcp"],
         state: "stale",
-        remediation: "Run rea setup to refresh this registration.",
+        remediation: "Run rea4re setup to refresh this registration.",
       },
     ];
 

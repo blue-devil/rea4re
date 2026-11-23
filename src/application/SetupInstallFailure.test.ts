@@ -57,7 +57,7 @@ describe("Linux package-manager setup failure projection", () => {
     });
     expect(result.remediation).toMatch(/package.manager/i);
     expect(result.remediation).toMatch(/Linux runtime dependencies/i);
-    expect(result.remediation).toContain("rea setup");
+    expect(result.remediation).toContain("rea4re setup");
   });
 
   it("keeps truncated package output within its excerpt budget", () => {

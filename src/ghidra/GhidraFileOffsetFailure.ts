@@ -27,7 +27,7 @@ export const ghidraFileOffsetOutcome = (
     : undefined;
 
 const LOAD_IMAGE =
-  "inspect_native_load_image (CLI: `rea inspect-native-load-image <path> --provider ghidra --json`)";
+  "inspect_native_load_image (CLI: `rea4re inspect-native-load-image <path> --provider ghidra --json`)";
 const UNCHANGED = "Do not repeat the unchanged call.";
 const SELECT_MAPPED = `Review Ghidra's memory blocks and source-file mappings with ${LOAD_IMAGE}, then select an address inside an initialized mapping of the admitted file. ${UNCHANGED}`;
 

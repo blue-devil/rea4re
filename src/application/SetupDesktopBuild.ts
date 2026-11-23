@@ -26,7 +26,7 @@ export interface DesktopBuildSetupFacts {
   readonly recorded: Readonly<Record<string, readonly string[]>>;
 }
 
-/** Effects `rea setup --desktop-build` needs from its host. */
+/** Effects `rea4re setup --desktop-build` needs from its host. */
 export interface DesktopBuildSetupHost {
   facts(clientIds: readonly string[]): Promise<DesktopBuildSetupFacts>;
   /** Pack this REA as the build-computer runtime; the reason when it failed. */
@@ -138,7 +138,7 @@ export const planDesktopBuild = async (
     readinessRemediation: (healthy) =>
       healthy
         ? undefined
-        : `Run rea doctor --provider ${DESKTOP_BUILD_PROVIDER_ID} and apply each reported fix.`,
+        : `Run rea4re doctor --provider ${DESKTOP_BUILD_PROVIDER_ID} and apply each reported fix.`,
   };
 };
 

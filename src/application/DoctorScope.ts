@@ -187,7 +187,7 @@ const selectedProviderChecksFor = (
       ok: false,
       classification: "missing_analysis_engine",
       detail: `Requested provider ${providerId} is unavailable.`,
-      remediation: `Configure the ${providerId} provider, then rerun rea doctor.`,
+      remediation: `Configure the ${providerId} provider, then rerun rea4re doctor.`,
     },
   ];
 };
@@ -208,7 +208,8 @@ const requiredDesktopBuildChecks = (
           ok: false,
           classification: "unknown",
           detail: "This doctor host does not check desktop build hosts.",
-          remediation: "Run rea doctor --provider desktop_build from the CLI.",
+          remediation:
+            "Run rea4re doctor --provider desktop_build from the CLI.",
         },
       ];
 };
@@ -232,7 +233,7 @@ const selectedRegistrationCheck = (
         ok: false,
         classification: "config_drift",
         detail: `Requested client ${client} was not detected.`,
-        remediation: `Install or select ${client}, then run rea setup --client ${client}.`,
+        remediation: `Install or select ${client}, then run rea4re setup --client ${client}.`,
       }
     : status.state === "aligned"
       ? {
@@ -272,10 +273,10 @@ const selectedSkillCheck = (
       : {
           remediation:
             state === "unmanaged"
-              ? "Use regular skill directories, or run rea setup with --skill=false to configure the client without installing the skill."
+              ? "Use regular skill directories, or run rea4re setup with --skill=false to configure the client without installing the skill."
               : state === "unknown"
                 ? "Verify access to the reported skill files before retrying."
-                : "Run rea setup to update the installed REA skill.",
+                : "Run rea4re setup to update the installed REA skill.",
         }),
   };
 

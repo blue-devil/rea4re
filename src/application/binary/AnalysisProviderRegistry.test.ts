@@ -669,7 +669,9 @@ describe("analysis provider registry: rejection diagnostics", () => {
                 providerId: "alpha",
                 origin: "availability",
                 code: "version_unresolved",
-                remediation: expect.stringContaining("rea doctor") as unknown,
+                remediation: expect.stringContaining(
+                  "rea4re doctor",
+                ) as unknown,
               },
             ],
           },

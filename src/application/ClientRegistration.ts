@@ -394,7 +394,7 @@ const writeRegistrationConnection = (
       }
     : { ...retained, ...fields };
 
-/** Whether a rea setup repair for this target preserves the row's
+/** Whether a rea4re setup repair for this target preserves the row's
  * `enable: false` instead of dropping it. Shared registration doubles as
  * ZCode's fallback, so the activation fact belongs to every reader; a repair
  * preserves it instead of silently re-enabling a row it does not own. A

@@ -129,7 +129,7 @@ export class HopperProvider implements AnalysisProviderCandidate {
         code: "executable_missing",
         reason: `Hopper launcher is missing or not executable: ${this.config.hopperLauncherPath}`,
         remediation:
-          "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH to an executable Hopper launcher in the environment that starts REA, then restart REA.",
+          "Run rea4re setup to install Hopper, or set HOPPER_LAUNCHER_PATH to an executable Hopper launcher in the environment that starts REA, then restart REA.",
         diagnostics,
       };
     }
